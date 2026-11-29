@@ -51,14 +51,18 @@ All content is in `index.html`. Find the `<section id="publications">` block and
 
 ## CV and publication list PDFs
 
-`Sejin_Kim_CV.pdf` and `Sejin_Kim_Publications.pdf` (linked in the header of `index.html`) are built from the LaTeX sources in `cv/`:
+`cv/Sejin_Kim_CV.pdf` and `cv/Sejin_Kim_Publications.pdf` (linked in the header of `index.html`) are built from the LaTeX sources next to them:
 
 - `cv/Curriculum_Vitae.tex`, `cv/Publication_List.tex` &mdash; the two documents.
 - `cv/pubs_preprints.tex`, `cv/pubs_articles.tex` &mdash; the paper entries, shared by both.
 - `cv/cvstyle.tex` &mdash; the common look.
-- `cv/build.sh` &mdash; runs pdflatex and writes both PDFs to the repository root.
+- `cv/build.sh` &mdash; runs pdflatex and writes both PDFs into `cv/`.
 
 When `index.html` changes (papers, talks, lectures, organizing, training, CV), make the same change in `cv/`, run `cv/build.sh`, and commit the PDFs together with `index.html`.
+
+## Talk slides
+
+Slides linked from the Talks section live in `slides/` (e.g. `slides/Inverse_Problems_AI.pdf`).
 
 ## Design notes
 

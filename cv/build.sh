@@ -1,10 +1,9 @@
 #!/bin/bash
 # Build the CV and the publication list from the LaTeX sources in this folder and write them
-# to the homepage root as Sejin_Kim_CV.pdf and Sejin_Kim_Publications.pdf (linked from index.html).
+# here as Sejin_Kim_CV.pdf and Sejin_Kim_Publications.pdf (linked from index.html as cv/...).
 # Committing and pushing stays a separate step (homepage skill).
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
-SITE="$(dirname "$SRC")"
 PDFLATEX=/usr/local/texlive/2026/bin/universal-darwin/pdflatex
 OUT="$(mktemp -d)"
 trap 'rm -rf "$OUT"' EXIT
@@ -18,6 +17,6 @@ for pair in Curriculum_Vitae:Sejin_Kim_CV Publication_List:Sejin_Kim_Publication
     fi
   done
   grep -E 'Overfull|LaTeX Warning|Package .* Warning' "$OUT/$doc.log" || true
-  cp "$OUT/$doc.pdf" "$SITE/$target.pdf"
-  echo "$target.pdf: $(pdfinfo "$SITE/$target.pdf" 2>/dev/null | awk '/^Pages/{print $2}') pages"
+  cp "$OUT/$doc.pdf" "$SRC/$target.pdf"
+  echo "$target.pdf: $(pdfinfo "$SRC/$target.pdf" 2>/dev/null | awk '/^Pages/{print $2}') pages"
 done
