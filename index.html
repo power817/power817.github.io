@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta name="color-scheme" content="light dark" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sejin Kim &mdash; KIAS</title>
 <meta name="description" content="Sejin Kim, Research Fellow at the Center for AI and Natural Sciences, Korea Institute for Advanced Study (KIAS). Research on AI for gauge/gravity duality, holography, and string theory." />
@@ -19,7 +20,11 @@
     --bg:          #fefefe;
     --accent:      #7a1f1f;
     --accent-soft: #a33737;
+    --panel:       #fafafa;
+    --tag-bg:      #f4ecec;
+    --on-accent:   #fff;
     --max:         760px;
+    color-scheme: light dark;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -157,7 +162,7 @@
     color: var(--ink-soft);
     margin-top: 18px;
     padding: 14px 16px;
-    background: #fafafa;
+    background: var(--panel);
     border-left: 2px solid var(--accent);
     border-radius: 0 4px 4px 0;
   }
@@ -221,14 +226,14 @@
     font-family: "JetBrains Mono", monospace;
     font-size: 12px;
     padding: 1px 6px;
-    background: #f4ecec;
+    background: var(--tag-bg);
     color: var(--accent);
     border-radius: 3px;
     margin-left: 2px;
   }
   .pub-venue .arxiv:hover {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-bottom: none;
   }
 
@@ -414,8 +419,20 @@
     ol.pubs li { padding-left: 32px; font-size: 16px; }
   }
 
-  @media (prefers-color-scheme: dark) {
-    /* Kept light for academic consistency; remove this block to enable dark mode. */
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      --ink:         #e6e3de;
+      --ink-soft:    #b9b5af;
+      --ink-mute:    #8f8b85;
+      --rule:        #35322f;
+      --rule-soft:   #2a2826;
+      --bg:          #171615;
+      --panel:       #201e1d;
+      --tag-bg:      #3a2524;
+      --on-accent:   #171615;
+      --accent:      #e0948d;
+      --accent-soft: #efb6b0;
+    }
   }
 </style>
 </head>
@@ -631,7 +648,7 @@
       <ul>
         <li>
           <span class="talk-title">&ldquo;Improving the holographic inversion of superconducting domes&rdquo;</span>
-          <span class="talk-venue"><a href="https://rakkyeongseong.github.io/stringdata2026/" target="_blank" rel="noopener">String Data 2026 &mdash; 10th International Conference</a>, UNIST, Ulsan, South Korea &middot; Plenary talk &middot; 9&ndash;11 December 2026</span>
+          <span class="talk-venue"><a href="https://rakkyeongseong.github.io/stringdata2026/" target="_blank" rel="noopener">String Data 2026 &mdash; 10th International Conference</a>, UNIST, Ulsan, South Korea &middot; 9&ndash;11 December 2026 &middot; <a href="slides/Improving_the_holographic_inversion_of_superconducting_domes.pdf" target="_blank" rel="noopener">Slides (PDF)</a></span>
         </li>
         <li>
           <span class="talk-title">&ldquo;Solving Inverse Problems in Physics via AI&rdquo;</span>
