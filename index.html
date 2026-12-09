@@ -324,7 +324,7 @@
     display: grid;
     grid-template-columns: 60px 1fr;
     gap: 20px;
-    padding: 10px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--rule-soft);
   }
   .talks-year:last-child { border-bottom: none; }
@@ -333,7 +333,7 @@
     font-size: 13px;
     color: var(--ink-mute);
     font-weight: 500;
-    padding-top: 2px;
+    padding-top: 3px;
   }
   .talks-year ul {
     margin: 0;
@@ -341,18 +341,32 @@
     list-style: none;
   }
   .talks-year ul li {
-    padding: 3px 0;
-    font-size: 15.5px;
+    font-size: 16px;
     color: var(--ink);
-    line-height: 1.5;
+    line-height: 1.45;
   }
-  .talks-year .talk-title { font-weight: 500; }
+  .talks-year ul li + li { margin-top: 14px; }
+  .talks-year .talk-title { display: block; font-weight: 500; }
   .talks-year .talk-venue {
     font-family: "Inter", sans-serif;
-    font-size: 12.5px;
+    font-size: 13px;
+    line-height: 1.55;
     color: var(--ink-mute);
     display: block;
-    margin-top: 1px;
+    margin-top: 3px;
+  }
+  .talks-year .talk-venue a.slides {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    padding: 1px 6px;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border-radius: 3px;
+    border-bottom: none;
+  }
+  .talks-year .talk-venue a.slides:hover {
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .talks-year .talk-venue a {
     color: var(--ink-soft);
@@ -459,6 +473,9 @@
     .cred-year { padding-top: 0; font-size: 11px; }
     nav.toc { gap: 14px; font-size: 12px; }
     ol.pubs li { padding-left: 32px; font-size: 16px; }
+    .talks-year { gap: 10px; padding: 18px 0; }
+    .talks-year .year { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+    .talks-year ul li + li { margin-top: 16px; }
     .hero-photo { width: 84px; height: 84px; }
     .interests dl { grid-template-columns: 1fr; gap: 0; }
     .interests dd { margin-bottom: 6px; }
@@ -696,25 +713,27 @@
   </section>
 
   <section id="talks">
-    <h2>Invited Talks</h2>
+    <h2>Selected Talks</h2>
+
+    <h3>Invited Talks</h3>
 
     <div class="talks-year">
       <div class="year">2026</div>
       <ul>
         <li>
-          <span class="talk-title">&ldquo;Improving the holographic inversion of superconducting domes&rdquo;</span>
-          <span class="talk-venue"><a href="https://rakkyeongseong.github.io/stringdata2026/" target="_blank" rel="noopener">String Data 2026 &mdash; 10th International Conference</a>, UNIST, Ulsan, South Korea &middot; 9&ndash;11 December 2026 &middot; <a href="slides/Improving_the_holographic_inversion_of_superconducting_domes.pdf" target="_blank" rel="noopener">Slides (PDF)</a></span>
+          <span class="talk-title">Improving the holographic inversion of superconducting domes</span>
+          <span class="talk-venue"><a href="https://rakkyeongseong.github.io/stringdata2026/" target="_blank" rel="noopener">String Data 2026 &mdash; 10th International Conference</a>, UNIST, Ulsan, South Korea &middot; 9&ndash;11 December 2026 &middot; <a class="slides" href="slides/Improving_the_holographic_inversion_of_superconducting_domes.pdf" target="_blank" rel="noopener">Slides</a></span>
         </li>
         <li>
-          <span class="talk-title">&ldquo;Solving Inverse Problems in Physics via AI&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.icbs.cn/site/pages/index/index?pageId=8ff10000-fe41-f613-acb4-08ddf9b20962" target="_blank" rel="noopener">2026 International Congress of Basic Science (ICBS) &mdash; AI for Strings &amp; Math</a>, Huairou Science City, Beijing, China &middot; <a href="slides/Inverse_Problems_AI.pdf" target="_blank" rel="noopener">Slides (PDF)</a></span>
+          <span class="talk-title">Solving Inverse Problems in Physics via AI</span>
+          <span class="talk-venue"><a href="https://www.icbs.cn/site/pages/index/index?pageId=8ff10000-fe41-f613-acb4-08ddf9b20962" target="_blank" rel="noopener">2026 International Congress of Basic Science (ICBS) &mdash; AI for Strings &amp; Math</a>, Huairou Science City, Beijing, China &middot; <a class="slides" href="slides/Inverse_Problems_AI.pdf" target="_blank" rel="noopener">Slides</a></span>
         </li>
         <li>
-          <span class="talk-title">&ldquo;Learning the Inverse Ryu&ndash;Takayanagi Formula with Transformers&rdquo;</span>
+          <span class="talk-title">Learning the Inverse Ryu&ndash;Takayanagi Formula with Transformers</span>
           <span class="talk-venue"><a href="https://apctp.org/theme/d/html/activities/activities01_read-pop.php?id=2523" target="_blank" rel="noopener">Quantum Geometry and Duality 2026-I: Miniworkshop on Physics and AI</a>, KIAS &amp; Kookmin University</span>
         </li>
         <li>
-          <span class="talk-title">&ldquo;Inverse Problem in Physics &amp; AI: Geometry Reconstruction from Entanglement Entropy using Transformer Models&rdquo;</span>
+          <span class="talk-title">Inverse Problem in Physics &amp; AI: Geometry Reconstruction from Entanglement Entropy using Transformer Models</span>
           <span class="talk-venue"><a href="https://symposia.kias.re.kr/cains-jan2026" target="_blank" rel="noopener">KIAS CAINS Workshop</a>, Goseong</span>
         </li>
       </ul>
@@ -724,7 +743,7 @@
       <div class="year">2025</div>
       <ul>
         <li>
-          <span class="talk-title">&ldquo;AI-Based Solutions to the Inverse Problem in Holography&rdquo;</span>
+          <span class="talk-title">AI-Based Solutions to the Inverse Problem in Holography</span>
           <span class="talk-venue"><a href="https://rakkyeongseong.github.io/mlquantumgeometry2025/" target="_blank" rel="noopener">International Workshop on Machine Learning for Quantum Fields and Geometry</a>, UNIST</span>
         </li>
       </ul>
@@ -734,20 +753,16 @@
       <div class="year">2024</div>
       <ul>
         <li>
-          <span class="talk-title">&ldquo;Superconductor and Neural Network&rdquo;</span>
+          <span class="talk-title">Superconductor and Neural Network</span>
           <span class="talk-venue"><a href="https://www.apctp.org/theme/d/html/activities/activities01_read.php?id=2189&amp;page=1" target="_blank" rel="noopener">Quantum Geometry and Duality: AI and Theoretical Physics</a>, APCTP</span>
         </li>
         <li>
-          <span class="talk-title">&ldquo;Transformer Models in Theoretical Physics&rdquo;</span>
+          <span class="talk-title">Transformer Models in Theoretical Physics</span>
           <span class="talk-venue">How to Use AI in Astrophysics Theory, <a href="https://www.kasi.re.kr/" target="_blank" rel="noopener">KASI</a></span>
         </li>
         <li>
-          <span class="talk-title">&ldquo;Searching Holographic Superconductor&rdquo;</span>
+          <span class="talk-title">Searching Holographic Superconductor</span>
           <span class="talk-venue"><a href="https://duytan.edu.vn/conferences/home/CallForPaper/15-7th-international-conference-on-holography-and-string-theory-in-da-nang" target="_blank" rel="noopener">7th International Conference on Holography and String Theory</a>, Duy Tan University, Da Nang, Vietnam</span>
-        </li>
-        <li>
-          <span class="talk-title">&ldquo;AI for Theoretical Physics&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a>, Daejeon</span>
         </li>
       </ul>
     </div>
@@ -756,26 +771,8 @@
       <div class="year">2023</div>
       <ul>
         <li>
-          <span class="talk-title">&ldquo;Large Language Model and Physics&rdquo;</span>
+          <span class="talk-title">Large Language Model and Physics</span>
           <span class="talk-venue"><a href="https://www.apctp.org/theme/d/html/activities/activities01_read-pop.php?id=1962" target="_blank" rel="noopener">Quantum Geometry and Duality: First Mini-Workshop</a>, APCTP</span>
-        </li>
-        <li>
-          <span class="talk-title">&ldquo;Prediction of Holographic Superconductor Dome&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Fall Meeting</a>, Changwon</span>
-        </li>
-        <li>
-          <span class="talk-title">&ldquo;AI for Theoretical Physics&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a></span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="talks-year">
-      <div class="year">2022</div>
-      <ul>
-        <li>
-          <span class="talk-title">&ldquo;Building Superconducting Dome from Holography&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Fall Meeting</a>, BEXCO, Busan</span>
         </li>
       </ul>
     </div>
@@ -784,7 +781,7 @@
       <div class="year">2021</div>
       <ul>
         <li>
-          <span class="talk-title">&ldquo;Reconstructing Holographic Geometry&rdquo;</span>
+          <span class="talk-title">Reconstructing Holographic Geometry</span>
           <span class="talk-venue"><a href="https://www.apctp.org/theme/d/html/activities/activities01_read.php?id=1581&amp;page=1" target="_blank" rel="noopener">Quantum Geometry and Duality</a>, APCTP (online)</span>
         </li>
       </ul>
@@ -794,15 +791,57 @@
       <div class="year">2020</div>
       <ul>
         <li>
-          <span class="talk-title">&ldquo;The Hamilton&ndash;Jacobi Equation of Holographic Theory&rdquo;</span>
+          <span class="talk-title">The Hamilton&ndash;Jacobi Equation of Holographic Theory</span>
           <span class="talk-venue"><a href="https://old.apctp.org/plan.php/sbg2020" target="_blank" rel="noopener">Strings, Branes and Gauge Theories</a>, APCTP</span>
         </li>
         <li>
-          <span class="talk-title">&ldquo;Perturbation Approach for Mass-Deformed Theories&rdquo;</span>
+          <span class="talk-title">Perturbation Approach for Mass-Deformed Theories</span>
           <span class="talk-venue"><a href="http://events.kias.re.kr/h/string2020/" target="_blank" rel="noopener">New Frontiers in String and Field Theories</a>, KIAS</span>
         </li>
+      </ul>
+    </div>
+
+    <h3>Contributed Talks</h3>
+
+    <div class="talks-year">
+      <div class="year">2024</div>
+      <ul>
         <li>
-          <span class="talk-title">&ldquo;Perturbative Solution and Entanglement Entropy of 4D Janus&rdquo;</span>
+          <span class="talk-title">AI for Theoretical Physics</span>
+          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a>, Daejeon</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="talks-year">
+      <div class="year">2023</div>
+      <ul>
+        <li>
+          <span class="talk-title">Prediction of Holographic Superconductor Dome</span>
+          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Fall Meeting</a>, Changwon</span>
+        </li>
+        <li>
+          <span class="talk-title">AI for Theoretical Physics</span>
+          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="talks-year">
+      <div class="year">2022</div>
+      <ul>
+        <li>
+          <span class="talk-title">Building Superconducting Dome from Holography</span>
+          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Fall Meeting</a>, BEXCO, Busan</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="talks-year">
+      <div class="year">2020</div>
+      <ul>
+        <li>
+          <span class="talk-title">Perturbative Solution and Entanglement Entropy of 4D Janus</span>
           <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a></span>
         </li>
       </ul>
@@ -816,7 +855,7 @@
       <div class="year">2026</div>
       <ul>
         <li>
-          <span class="talk-title">&ldquo;Machine Learning for Theoretical Physics&rdquo;</span>
+          <span class="talk-title">Machine Learning for Theoretical Physics</span>
           <span class="talk-venue"><a href="https://khustring.wixsite.com/decameron2026" target="_blank" rel="noopener">K-THEP Decameron 2026: Ten Tales of Physics</a>, Hachuri Village, Inje, Gangwon-do &middot; 23&ndash;26 June 2026</span>
         </li>
       </ul>
