@@ -153,6 +153,7 @@
     margin: 28px 0 12px;
   }
   p { margin: 0 0 14px; }
+  sub, sup { line-height: 0; }
 
   /* --- About --- */
   .about p { color: var(--ink); }
@@ -175,6 +176,14 @@
     margin-bottom: 4px;
     font-weight: 600;
   }
+  .interests dl {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 4px 14px;
+    margin: 6px 0 0;
+  }
+  .interests dt { color: var(--ink); font-weight: 600; }
+  .interests dd { margin: 0; }
 
   /* --- Publications --- */
   ol.pubs {
@@ -222,7 +231,8 @@
     display: block;
     margin-top: 4px;
   }
-  .pub-venue .arxiv {
+  .pub-venue .arxiv,
+  .pub-venue .code {
     font-family: "JetBrains Mono", monospace;
     font-size: 12px;
     padding: 1px 6px;
@@ -231,7 +241,8 @@
     border-radius: 3px;
     margin-left: 2px;
   }
-  .pub-venue .arxiv:hover {
+  .pub-venue .arxiv:hover,
+  .pub-venue .code:hover {
     background: var(--accent);
     color: var(--on-accent);
     border-bottom: none;
@@ -417,6 +428,8 @@
     .cred-year { padding-top: 0; font-size: 11px; }
     nav.toc { gap: 14px; font-size: 12px; }
     ol.pubs li { padding-left: 32px; font-size: 16px; }
+    .interests dl { grid-template-columns: 1fr; gap: 0; }
+    .interests dd { margin-bottom: 6px; }
   }
 
   @media screen and (prefers-color-scheme: dark) {
@@ -445,6 +458,7 @@
     <p class="affil">Korea Institute for Advanced Study (KIAS), Seoul</p>
     <div class="links">
       <a href="mailto:sejin@kias.re.kr">sejin@kias.re.kr</a>
+      <a href="https://scholar.google.com/citations?user=nd_PpfYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
       <a href="https://orcid.org/0000-0003-1176-4199" target="_blank" rel="noopener">ORCID</a>
       <a href="https://inspirehep.net/authors/1859869" target="_blank" rel="noopener">INSPIRE-HEP</a>
       <a href="https://www.scopus.com/authid/detail.uri?authorId=58848069600" target="_blank" rel="noopener">Scopus</a>
@@ -468,17 +482,24 @@
   <section id="about" class="about">
     <h2>About</h2>
     <p>
-      I am a research fellow at the <a href="https://www.kias.re.kr/" target="_blank" rel="noopener">Korea Institute for Advanced Study (KIAS)</a>, affiliated with the Center for AI and Natural Sciences. My research lies at the interface of <em>theoretical high-energy physics</em> and <em>machine learning</em>, where I use modern neural architectures &mdash; in particular transformer models &mdash; to attack inverse problems in the AdS/CFT correspondence.
+      I am a research fellow at the <a href="https://www.kias.re.kr/" target="_blank" rel="noopener">Korea Institute for Advanced Study (KIAS)</a>, in the Center for AI and Natural Sciences. I work between <em>theoretical high-energy physics</em> and <em>machine learning</em>, mostly on inverse problems in holography: given data on the boundary, find the bulk theory that produces it.
     </p>
     <p>
-      Broadly, I am interested in what holography can teach us about strongly coupled quantum matter, and conversely how data-driven methods can uncover dual geometries, reconstruct bulk spacetimes from boundary data, and probe phase structure in models of holographic superconductivity. Earlier in my career I worked on perturbative holographic renormalization, supersymmetric Janus solutions, and axion phenomenology.
+      My current work follows three lines. With transformer models, I reconstruct dual geometries from holographic entanglement entropy. In holographic superconductors, I build models whose superconducting phase forms a dome, and learn from measured phase diagrams, such as that of YBa<sub>2</sub>Cu<sub>3</sub>O<sub>y</sub>, the interaction behind them and how much of it the data fix. I also construct Sasaki&ndash;Einstein metrics numerically, with polynomial fits and neural networks, for use in holographic type IIB backgrounds.
     </p>
     <p>
-      Before joining KIAS, I was a senior researcher at Kookmin University (2022&ndash;2025) and at GIST (2021&ndash;2022), and a visiting graduate researcher at CERN in 2019. I earned my Ph.D. in Physics from Kyung Hee University in 2021.
+      Earlier I worked on holographic renormalization, supersymmetric Janus solutions, and axion phenomenology. I was a visiting graduate researcher at CERN in 2019 and received my Ph.D. in Physics from Kyung Hee University in 2021. Before joining KIAS in 2025, I was a senior researcher at GIST and Kookmin University.
     </p>
     <div class="interests">
       <strong>Research interests</strong>
-      Generative AI &middot; Machine Learning &middot; Inverse Problems &middot; Holography &middot; AdS/CFT &middot; Gauge/Gravity Duality &middot; String Theory &middot; Supergravity
+      <dl>
+        <dt>AI for physics</dt>
+        <dd>Inverse problems &middot; Generative models &middot; Physics-informed learning</dd>
+        <dt>Holography</dt>
+        <dd>AdS/CFT &middot; Entanglement entropy &middot; Holographic superconductors</dd>
+        <dt>String theory</dt>
+        <dd>Supergravity &middot; Sasaki&ndash;Einstein geometry</dd>
+      </dl>
     </div>
   </section>
 
@@ -509,6 +530,7 @@
         <span class="pub-venue">
           Preprint (2026) &middot;
           <a class="arxiv" href="https://arxiv.org/abs/2609.25857" target="_blank" rel="noopener">arXiv:2609.25857</a>
+          <a class="code" href="https://github.com/nkim-khsb/toric-se-ml" target="_blank" rel="noopener">Code</a>
         </span>
       </li>
     </ol>
@@ -521,6 +543,7 @@
         <span class="pub-venue">
           JHEP 04, 128 (2026) &middot;
           <a class="arxiv" href="https://arxiv.org/abs/2511.06387" target="_blank" rel="noopener">arXiv:2511.06387</a>
+          <a class="code" href="https://github.com/power817/HEE_3D" target="_blank" rel="noopener">Code</a>
         </span>
       </li>
       <li>
@@ -639,9 +662,7 @@
   </section>
 
   <section id="talks">
-    <h2>Selected Talks</h2>
-
-    <h3>Invited Talks</h3>
+    <h2>Invited Talks</h2>
 
     <div class="talks-year">
       <div class="year">2026</div>
@@ -690,6 +711,10 @@
           <span class="talk-title">&ldquo;Searching Holographic Superconductor&rdquo;</span>
           <span class="talk-venue"><a href="https://duytan.edu.vn/conferences/home/CallForPaper/15-7th-international-conference-on-holography-and-string-theory-in-da-nang" target="_blank" rel="noopener">7th International Conference on Holography and String Theory</a>, Duy Tan University, Da Nang, Vietnam</span>
         </li>
+        <li>
+          <span class="talk-title">&ldquo;AI for Theoretical Physics&rdquo;</span>
+          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a>, Daejeon</span>
+        </li>
       </ul>
     </div>
 
@@ -699,6 +724,24 @@
         <li>
           <span class="talk-title">&ldquo;Large Language Model and Physics&rdquo;</span>
           <span class="talk-venue"><a href="https://www.apctp.org/theme/d/html/activities/activities01_read-pop.php?id=1962" target="_blank" rel="noopener">Quantum Geometry and Duality: First Mini-Workshop</a>, APCTP</span>
+        </li>
+        <li>
+          <span class="talk-title">&ldquo;Prediction of Holographic Superconductor Dome&rdquo;</span>
+          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Fall Meeting</a>, Changwon</span>
+        </li>
+        <li>
+          <span class="talk-title">&ldquo;AI for Theoretical Physics&rdquo;</span>
+          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="talks-year">
+      <div class="year">2022</div>
+      <ul>
+        <li>
+          <span class="talk-title">&ldquo;Building Superconducting Dome from Holography&rdquo;</span>
+          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Fall Meeting</a>, BEXCO, Busan</span>
         </li>
       </ul>
     </div>
@@ -724,48 +767,6 @@
           <span class="talk-title">&ldquo;Perturbation Approach for Mass-Deformed Theories&rdquo;</span>
           <span class="talk-venue"><a href="http://events.kias.re.kr/h/string2020/" target="_blank" rel="noopener">New Frontiers in String and Field Theories</a>, KIAS</span>
         </li>
-      </ul>
-    </div>
-
-    <h3>Contributed Talks</h3>
-
-    <div class="talks-year">
-      <div class="year">2024</div>
-      <ul>
-        <li>
-          <span class="talk-title">&ldquo;AI for Theoretical Physics&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a>, Daejeon</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="talks-year">
-      <div class="year">2023</div>
-      <ul>
-        <li>
-          <span class="talk-title">&ldquo;Prediction of Holographic Superconductor Dome&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Fall Meeting</a>, Changwon</span>
-        </li>
-        <li>
-          <span class="talk-title">&ldquo;AI for Theoretical Physics&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a></span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="talks-year">
-      <div class="year">2022</div>
-      <ul>
-        <li>
-          <span class="talk-title">&ldquo;Building Superconducting Dome from Holography&rdquo;</span>
-          <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Fall Meeting</a>, BEXCO, Busan</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="talks-year">
-      <div class="year">2020</div>
-      <ul>
         <li>
           <span class="talk-title">&ldquo;Perturbative Solution and Entanglement Entropy of 4D Janus&rdquo;</span>
           <span class="talk-venue"><a href="https://www.kps.or.kr/" target="_blank" rel="noopener">KPS Spring Meeting</a></span>
@@ -928,6 +929,9 @@
 
       <dt>Office</dt>
       <dd>Korea Institute for Advanced Study<br />85 Hoegi-ro, Dongdaemun-gu, Seoul 02455, Korea</dd>
+
+      <dt>Scholar</dt>
+      <dd><a href="https://scholar.google.com/citations?user=nd_PpfYAAAAJ" target="_blank" rel="noopener">Google Scholar</a></dd>
 
       <dt>ORCID</dt>
       <dd><a href="https://orcid.org/0000-0003-1176-4199" target="_blank" rel="noopener">0000-0003-1176-4199</a></dd>
